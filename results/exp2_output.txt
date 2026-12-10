@@ -1,0 +1,24 @@
+=== RUN   TestExp2_TimingAndCounters
+    exp2_timing_test.go:69: cap 100, 1,000 requests of 1
+    exp2_timing_test.go:70:    bad runs: 0 of 100
+    exp2_timing_test.go:71:    whole rush:  fastest=231.25µs  median=362.958µs  average=382.335µs  slowest=959.583µs  (first run: 499.792µs)
+    exp2_timing_test.go:73:    per request: median=174.5µs  95th percentile=407.708µs  slowest=958.417µs
+    exp2_timing_test.go:69: cap 50, 200 requests of 2
+    exp2_timing_test.go:70:    bad runs: 0 of 100
+    exp2_timing_test.go:71:    whole rush:  fastest=36µs  median=44.167µs  average=51.183µs  slowest=254.208µs  (first run: 63.875µs)
+    exp2_timing_test.go:73:    per request: median=29.084µs  95th percentile=46.083µs  slowest=195µs
+    exp2_timing_test.go:69: cap 100, 500 mixed 1-4
+    exp2_timing_test.go:70:    bad runs: 0 of 100
+    exp2_timing_test.go:71:    whole rush:  fastest=79.541µs  median=114.959µs  average=121.973µs  slowest=319.875µs  (first run: 117.541µs)
+    exp2_timing_test.go:73:    per request: median=55.833µs  95th percentile=107.125µs  slowest=319.5µs
+    exp2_timing_test.go:69: cap 1,000, 10,000 mixed 1-4
+    exp2_timing_test.go:70:    bad runs: 0 of 100
+    exp2_timing_test.go:71:    whole rush:  fastest=1.895917ms  median=2.442375ms  average=2.491591ms  slowest=3.256792ms  (first run: 2.719166ms)
+    exp2_timing_test.go:73:    per request: median=1.228875ms  95th percentile=2.362708ms  slowest=3.255292ms
+--- PASS: TestExp2_TimingAndCounters (0.41s)
+=== RUN   TestExp2_LiveProgress
+    exp2_timing_test.go:113: 50000 requests took 13.2545ms; 59 live progress samples taken during the rush, never decreased, ended at 50000
+    exp2_timing_test.go:116: first sample: 0 done, last sample: 49816 done
+--- PASS: TestExp2_LiveProgress (0.01s)
+PASS
+ok  	ticketsales	0.651s

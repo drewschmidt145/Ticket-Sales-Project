@@ -1,0 +1,96 @@
+==================
+WARNING: DATA RACE
+Read at 0x00c000012278 by goroutine 9:
+  ticketsales.(*unsafeShow).Purchase()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:152 +0x80
+  ticketsales.TestExp1_UnsafeVersionDemo.func1()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:173 +0x7c
+
+Previous write at 0x00c000012278 by goroutine 8:
+  ticketsales.(*unsafeShow).Purchase()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:157 +0xac
+  ticketsales.TestExp1_UnsafeVersionDemo.func1()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:173 +0x7c
+
+Goroutine 9 (running) created at:
+  ticketsales.TestExp1_UnsafeVersionDemo()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:171 +0xd4
+  testing.tRunner()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x34
+
+Goroutine 8 (running) created at:
+  ticketsales.TestExp1_UnsafeVersionDemo()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:171 +0xd4
+  testing.tRunner()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x34
+==================
+==================
+WARNING: DATA RACE
+Write at 0x00c000012278 by goroutine 12:
+  ticketsales.(*unsafeShow).Purchase()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:157 +0xac
+  ticketsales.TestExp1_UnsafeVersionDemo.func1()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:173 +0x7c
+
+Previous write at 0x00c000012278 by goroutine 11:
+  ticketsales.(*unsafeShow).Purchase()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:157 +0xac
+  ticketsales.TestExp1_UnsafeVersionDemo.func1()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:173 +0x7c
+
+Goroutine 12 (running) created at:
+  ticketsales.TestExp1_UnsafeVersionDemo()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:171 +0xd4
+  testing.tRunner()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x34
+
+Goroutine 11 (running) created at:
+  ticketsales.TestExp1_UnsafeVersionDemo()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:171 +0xd4
+  testing.tRunner()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x34
+==================
+==================
+WARNING: DATA RACE
+Write at 0x00c000012278 by goroutine 30:
+  ticketsales.(*unsafeShow).Purchase()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:157 +0xac
+  ticketsales.TestExp1_UnsafeVersionDemo.func1()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:173 +0x7c
+
+Previous read at 0x00c000012278 by goroutine 29:
+  ticketsales.(*unsafeShow).Purchase()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:155 +0x94
+  ticketsales.TestExp1_UnsafeVersionDemo.func1()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:173 +0x7c
+
+Goroutine 30 (running) created at:
+  ticketsales.TestExp1_UnsafeVersionDemo()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:171 +0xd4
+  testing.tRunner()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x34
+
+Goroutine 29 (running) created at:
+  ticketsales.TestExp1_UnsafeVersionDemo()
+      /Users/drewschmidt/desktop/ticketsales/exp1_concurrency_test.go:171 +0xd4
+  testing.tRunner()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x34
+==================
+--- FAIL: TestExp1_UnsafeVersionDemo (0.04s)
+    exp1_concurrency_test.go:185: UNSAFE (no lock): 20 of 20 runs broke the rules (sold more than capacity or counts did not add up)
+    testing.go:1867: race detected during execution of test
+FAIL
+exit status 1
+FAIL	ticketsales	0.320s

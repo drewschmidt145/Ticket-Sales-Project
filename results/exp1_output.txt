@@ -1,0 +1,23 @@
+=== RUN   TestExp1_SampleDataInOrder
+    exp1_concurrency_test.go:65: request A qty 4 -> confirmed        remaining 6  OK
+    exp1_concurrency_test.go:65: request B qty 4 -> confirmed        remaining 2  OK
+    exp1_concurrency_test.go:65: request C qty 3 -> not enough seats remaining 2  OK
+    exp1_concurrency_test.go:65: request D qty 2 -> confirmed        remaining 0  OK
+    exp1_concurrency_test.go:65: request E qty 1 -> sold out         remaining 0  OK
+    exp1_concurrency_test.go:65: request F qty 0 -> invalid quantity remaining 0  OK
+    exp1_concurrency_test.go:65: request G qty 5 -> invalid quantity remaining 0  OK
+--- PASS: TestExp1_SampleDataInOrder (0.00s)
+=== RUN   TestExp1_InvalidCapacityAndQuantities
+--- PASS: TestExp1_InvalidCapacityAndQuantities (0.00s)
+=== RUN   TestExp1_RushInvariants
+    exp1_concurrency_test.go:142: cap 100, 1000 requests of 1                   runs=100 bad runs=0
+    exp1_concurrency_test.go:142: cap 50, 200 requests of 2                     runs=100 bad runs=0
+    exp1_concurrency_test.go:142: cap 100, 500 mixed 1-4                        runs=100 bad runs=0
+    exp1_concurrency_test.go:142: cap 100, 500 mixed incl. invalid 0 and 5      runs=100 bad runs=0
+    exp1_concurrency_test.go:142: cap 7, 300 requests of 3 (leftover seat)      runs=100 bad runs=0
+--- PASS: TestExp1_RushInvariants (0.07s)
+=== RUN   TestExp1_UnsafeVersionDemo
+    exp1_concurrency_test.go:185: UNSAFE (no lock): 20 of 20 runs broke the rules (sold more than capacity or counts did not add up)
+--- PASS: TestExp1_UnsafeVersionDemo (0.01s)
+PASS
+ok  	ticketsales	0.495s
